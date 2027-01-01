@@ -39,6 +39,8 @@ extern "C" {
 #define CFG_TUSB_MCU OPT_MCU_CH32V20X
 #elif defined(CH32V30x)
 #define CFG_TUSB_MCU OPT_MCU_CH32V307
+#elif defined(CH32V4x7)
+#define CFG_TUSB_MCU OPT_MCU_CH32V4X7
 #endif
 
 #define CFG_TUSB_OS OPT_OS_NONE
@@ -78,6 +80,13 @@ extern "C" {
 #define CFG_TUD_ENDPOINT0_SIZE 64
 
 //------------- CLASS -------------//
+// A failed TinyUSB assert runs ebreak on RISC-V. With no debugger attached that
+// traps and stops the chip, so on CH32 a failed assert just returns, as it does
+// on ARM and ESP32.
+#ifndef CFG_TUSB_DEBUG_BREAKPOINT
+#define CFG_TUSB_DEBUG_BREAKPOINT tusb_ch32_no_breakpoint
+#endif
+
 #ifndef CFG_TUD_CDC
 #define CFG_TUD_CDC 1
 #endif
@@ -136,9 +145,6 @@ extern "C" {
 // Host Configuration
 //--------------------------------------------------------------------
 #if 0
-// Size of buffer to hold descriptors and other data used for enumeration
-#define CFG_TUH_ENUMERATION_BUFSIZE 256
-
 // Number of hub devices
 #define CFG_TUH_HUB 1
 
