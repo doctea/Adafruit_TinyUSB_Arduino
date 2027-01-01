@@ -1,0 +1,70 @@
+{
+  "boards": [
+    {
+      "name": "raspberry_pi_pico",
+      "uid": "E6614C311B764A37",
+      "probe": "E6614103E72C1D2F",
+      "arduino": {
+        "tests": ["cdc_echo", "hid_inout", "msc_ramdisk"]
+      }
+    },
+    {
+      "name": "adafruit_fruit_jam",
+      "uid": "2B0DC7A45781189E",
+      "probe": "E663AC91D3359B38",
+      "arduino": {
+        "tests": ["cdc_echo", "hid_inout", "msc_ramdisk"]
+      }
+    },
+    {
+      "name": "metro_m4_express",
+      "uid": "9995AD485337433231202020FF100A34",
+      "probe": "000063728691",
+      "arduino": {
+        "tests": ["cdc_echo", "hid_inout", "msc_ramdisk"]
+      }
+    },
+    {
+      "name": "raspberry_pi_pico_w",
+      "uid": "E6614864D35DAE36",
+      "probe": "E6633861A3819D38",
+      "arduino": {
+        "tests": ["host_device_info"]
+      }
+    },
+    {
+      "name": "raspberry_pi_pico2",
+      "uid": "560AE75E1C7152C9",
+      "probe": "E6633861A3978538",
+      "arduino": {
+        "tests": ["host_device_info"]
+      }
+    },
+    {
+      "name": "espressif_p4_function_ev",
+      "uid": "30EDA0E0C902",
+      "probe": "30:ED:A0:E0:C9:02",
+      "debug": {
+        "openocd": "-f board/esp32p4-builtin.cfg",
+        "tool": "openocd-esp32",
+        "uid": "30:ED:A0:E0:C9:02"
+      },
+      "arduino": {
+        "tests": ["cdc_echo", "hid_inout", "msc_ramdisk"]
+      }
+    },
+    {
+      "name": "adafruit_metro_esp32s3",
+      "uid": "3485189B54A4",
+      "probe": "86666369",
+      "debug": {
+        "openocd": "-f board/esp32s3-ftdi.cfg",
+        "tool": "openocd-esp32",
+        "uid": "86666369"
+      },
+      "arduino": {
+        "tests": ["cdc_echo", "hid_inout", "msc_ramdisk"]
+      }
+    }
+  ]
+}

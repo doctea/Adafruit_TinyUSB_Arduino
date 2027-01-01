@@ -157,7 +157,7 @@ void Adafruit_USBD_Device::task(void) {
   tud_task();
 #endif
 
-#ifdef TINYUSB_NEED_POLLING_TASK
+#if defined(TINYUSB_NEED_POLLING_TASK) && CFG_TUD_CDC
   // can also be used with port with built-in support
   if (SerialTinyUSB) {
     SerialTinyUSB.flush();
@@ -263,7 +263,9 @@ bool Adafruit_USBD_Device::begin(uint8_t rhport) {
   config->bNumInterfaces = _itf_count;
 #endif
 #else
+#if CFG_TUD_CDC
   SerialTinyUSB.begin(115200);
+#endif
 
   // Init device hardware and call tusb_init()
   TinyUSB_Port_InitDevice(rhport);

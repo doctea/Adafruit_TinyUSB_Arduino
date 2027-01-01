@@ -50,6 +50,9 @@ extern "C" {
 #error "ESP32 Arduino core version 2.0.8 or later is required"
 #endif
 
+// Required by ESP32 core 4.0 USBCDC to avoid linking the prebuilt CDC driver
+#define CFG_TUD_CDC_NOTIFY 1
+
 //--------------------------------------------------------------------
 // COMMON CONFIGURATION
 // Note: it is possible to use tinyusb + max3421e as host controller
@@ -62,11 +65,17 @@ extern "C" {
 #define CFG_TUSB_MCU OPT_MCU_ESP32S3
 #elif CONFIG_IDF_TARGET_ESP32P4
 #define CFG_TUSB_MCU OPT_MCU_ESP32P4
+#elif CONFIG_IDF_TARGET_ESP32S31
+#define CFG_TUSB_MCU OPT_MCU_ESP32S31
 #else
 #define CFG_TUSB_MCU OPT_MCU_ESP32
 #endif
 
-#if CONFIG_IDF_TARGET_ESP32P4
+// ARDUINO_USB_PORT 0 is the P4 HS port; cores without it keep HS
+#if CONFIG_IDF_TARGET_ESP32P4 &&                                               \
+    (!defined(ARDUINO_USB_PORT) || ARDUINO_USB_PORT == 0)
+#define CFG_TUD_MAX_SPEED OPT_MODE_HIGH_SPEED
+#elif CONFIG_IDF_TARGET_ESP32S31
 #define CFG_TUD_MAX_SPEED OPT_MODE_HIGH_SPEED
 #else
 #define CFG_TUD_MAX_SPEED OPT_MODE_FULL_SPEED
@@ -99,9 +108,13 @@ extern "C" {
 
 //--------------------------------------------------------------------
 // DEVICE CONFIGURATION
-// only enabled if USB OTG is supported
+// only enabled if USB OTG is supported. ESP-IDF 6 (ESP32 core 4.0) no longer
+// defines CONFIG_USB_OTG_SUPPORTED; its sdkconfig has
+// CONFIG_SOC_USB_OTG_SUPPORTED, which ESP-IDF 5 also defines.
+// The old symbol is kept for ESP-IDF 4.4 (core 2.x), which lacks the SOC one.
 //--------------------------------------------------------------------
-#if defined(CONFIG_USB_OTG_SUPPORTED) && CONFIG_USB_OTG_SUPPORTED
+#if (defined(CONFIG_USB_OTG_SUPPORTED) && CONFIG_USB_OTG_SUPPORTED) ||         \
+    (defined(CONFIG_SOC_USB_OTG_SUPPORTED) && CONFIG_SOC_USB_OTG_SUPPORTED)
 #define CFG_TUD_ENABLED 1
 #else
 #define CFG_TUD_ENABLED 0
@@ -149,9 +162,6 @@ extern "C" {
 #ifndef CFG_TUH_MAX3421_ENDPOINT_TOTAL
 #define CFG_TUH_MAX3421_ENDPOINT_TOTAL (8 + 4 * (CFG_TUH_DEVICE_MAX - 1))
 #endif
-
-// Size of buffer to hold descriptors and other data used for enumeration
-#define CFG_TUH_ENUMERATION_BUFSIZE 256
 
 // Number of hub devices
 #define CFG_TUH_HUB 1
